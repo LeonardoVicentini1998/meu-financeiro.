@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Financeiro">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Meu Financeiro</title>
+</head>
+<body>
+<header class="top"><div><span class="eyebrow">CONTROLE PESSOAL</span><h1>Meu Financeiro</h1></div><button id="backup" class="ghost" aria-label="Exportar backup">Backup</button></header>
+<main>
+<section class="monthbar"><button id="prev" aria-label="Mês anterior">‹</button><h2 id="month"></h2><button id="next" aria-label="Próximo mês">›</button></section>
+<section class="summary">
+ <article class="balance"><span>Saldo do mês</span><strong id="balance">R$ 0,00</strong></article>
+ <div class="twos"><article><span>Entradas</span><strong id="income">R$ 0,00</strong></article><article><span>Despesas</span><strong id="expense">R$ 0,00</strong></article></div>
+</section>
+<section class="actions"><button id="addIncome" class="incomeBtn">＋ Entrada</button><button id="addExpense" class="expenseBtn">＋ Despesa</button></section>
+<section class="listhead"><h2>Lançamentos</h2><span id="count">0 itens</span></section>
+<section id="entries" class="entries"></section>
+</main>
+<dialog id="editor">
+<form method="dialog" id="entryForm">
+<div class="modalhead"><h2 id="formTitle">Novo lançamento</h2><button class="close" value="cancel" aria-label="Fechar">×</button></div>
+<label>Descrição<input id="description" required maxlength="70" placeholder="Ex.: salário, mercado"></label>
+<label>Valor (R$)<input id="amount" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+<label>Categoria<select id="category"><option>Salário</option><option>Moradia</option><option>Alimentação</option><option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Educação</option><option>Contas</option><option>Outros</option></select></label>
+<label>Data<input id="date" required type="date"></label>
+<div class="modalactions"><button type="button" id="delete" class="deleteBtn">Excluir</button><button type="submit" class="saveBtn">Salvar</button></div>
+</form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
