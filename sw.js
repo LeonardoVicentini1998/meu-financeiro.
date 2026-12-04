@@ -1,4 +1,4 @@
-const CACHE = "meu-financeiro-v5";
+const CACHE = "meu-financeiro-v6";
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
