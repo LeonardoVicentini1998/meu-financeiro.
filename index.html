@@ -22,6 +22,7 @@
  <section class="homeActions">
   <button id="homeFinanceOpen" class="homeTile"><strong>Lançamentos financeiros</strong><span>Entradas, despesas e histórico</span></button>
   <button id="homeCardOpen" class="homeTile"><strong>Cartão alimentação</strong><span>Saldo recebido e compras</span></button>
+  <button id="homeBibleOpen" class="homeTile bibleTile"><strong>Bíblia Católica</strong><span>Leitura dos 73 livros · Bíblia Portuguesa Mundial</span></button>
  </section>
 </section>
 <section id="financeScreen" class="financeScreen" hidden>
@@ -42,6 +43,13 @@
  <section class="actions"><button id="cardAddCredit" class="incomeBtn">＋ Adicionar saldo</button><button id="cardAddPurchase" class="expenseBtn">＋ Registrar compra</button></section>
  <section class="listhead"><h2>Movimentações do cartão</h2><span id="cardCount">0 itens</span></section>
  <section id="cardEntries" class="entries"></section>
+</section>
+<section id="bibleScreen" class="bibleScreen" hidden>
+ <div class="annualHead"><div><span class="eyebrow">LEITURA DIÁRIA</span><h2>Bíblia Católica</h2></div><button id="bibleBack" class="ghost">Voltar</button></div>
+ <p class="bibleNotice">Bíblia Portuguesa Mundial · 73 livros do cânon católico. Tradução gratuita em domínio público, ainda em revisão e sem imprimatur.</p>
+ <div class="bibleFrameWrap"><iframe id="bibleFrame" title="Bíblia Católica — leitura online" src="https://www.biblicas.com.br/versiculos" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+ <p class="bibleFallback">Se a leitura não carregar nesta tela, <a href="https://www.biblicas.com.br/versiculos" target="_blank" rel="noopener noreferrer">abra a Bíblia em uma nova aba</a>.</p>
+ <p class="bibleCredits">Texto: Bíblia Portuguesa Mundial (eBible.org), domínio público. <a href="https://www.biblicas.com.br/creditos" target="_blank" rel="noopener noreferrer">Créditos e licença</a>.</p>
 </section>
 <section id="annualScreen" class="annualScreen" hidden>
  <div class="annualHead"><h2>Resumo anual</h2><button id="annualBack" class="ghost">Voltar</button></div>
