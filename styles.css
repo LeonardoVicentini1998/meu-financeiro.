@@ -545,3 +545,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .navTab .navIcon{font-size:20px;line-height:1}
 .navTab.active{background:#252832;border-color:#414653;color:#fff}
 @media(min-width:700px){.appBottomNav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 48px));border:1px solid #30333d;border-bottom:0;border-radius:16px 16px 0 0}}
+
+/* Ação de limpeza disponível apenas dentro de Lançamentos financeiros */
+.financeTools{max-width:620px;margin:-6px auto 14px;display:flex;justify-content:flex-end}
+.financeTools button{padding:9px 13px;font-size:12px}
