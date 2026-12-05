@@ -12,7 +12,7 @@
 <title>Meu Financeiro</title>
 </head>
 <body>
-<header class="top"><div><span class="eyebrow">CONTROLE PESSOAL</span><h1>Meu Financeiro</h1></div><div class="topActions"><button id="annualOpen" class="ghost">Resumo anual</button><button id="backup" class="ghost" aria-label="Exportar backup">Backup</button><button id="clearMonth" class="ghost" aria-label="Limpar mês">Limpar mês</button></div></header>
+<header class="top"><div><span class="eyebrow">CONTROLE PESSOAL</span><h1>Meu Financeiro</h1></div><div class="topActions"><button id="cardOpen" class="ghost">Cartão alimentação</button><button id="annualOpen" class="ghost">Resumo anual</button><button id="backup" class="ghost" aria-label="Exportar backup">Backup</button><button id="clearMonth" class="ghost" aria-label="Limpar mês">Limpar mês</button></div></header>
 <main>
 <section id="mainScreen">
 <section class="monthbar"><button id="prev" aria-label="Mês anterior">‹</button><h2 id="month"></h2><button id="next" aria-label="Próximo mês">›</button></section>
@@ -24,6 +24,14 @@
 <section class="listhead"><h2>Lançamentos</h2><span id="count">0 itens</span></section>
 <section id="entries" class="entries"></section>
 </section>
+<section id="cardScreen" class="cardScreen" hidden>
+ <div class="annualHead"><div><span class="eyebrow">BENEFÍCIOS</span><h2>Cartão alimentação</h2></div><button id="cardBack" class="ghost">Voltar</button></div>
+ <section class="monthbar"><button id="cardPrev" aria-label="Mês anterior">‹</button><h2 id="cardMonth"></h2><button id="cardNext" aria-label="Próximo mês">›</button></section>
+ <section class="cardBalance"><span>Saldo do cartão no mês</span><strong id="cardBalance">R$ 0,00</strong><div class="cardTotals"><article><span>Valores recebidos</span><strong id="cardCredits">R$ 0,00</strong></article><article><span>Compras</span><strong id="cardPurchases">R$ 0,00</strong></article></div></section>
+ <section class="actions"><button id="cardAddCredit" class="incomeBtn">＋ Adicionar saldo</button><button id="cardAddPurchase" class="expenseBtn">＋ Registrar compra</button></section>
+ <section class="listhead"><h2>Movimentações do cartão</h2><span id="cardCount">0 itens</span></section>
+ <section id="cardEntries" class="entries"></section>
+</section>
 <section id="annualScreen" class="annualScreen" hidden>
  <div class="annualHead"><h2>Resumo anual</h2><button id="annualBack" class="ghost">Voltar</button></div>
  <label class="yearPicker">Escolha o ano<select id="annualYear"></select></label>
@@ -33,12 +41,21 @@
 </main>
 <dialog id="editor">
 <form method="dialog" id="entryForm" novalidate>
-<div class="modalhead"><h2 id="formTitle">Novo lançamento</h2><button type="button" id="closeEditor" class="close" aria-label="Fechar" onclick="document.getElementById(\'editor\').close()">×</button></div>
+<div class="modalhead"><h2 id="formTitle">Novo lançamento</h2><button type="button" id="closeEditor" class="close" aria-label="Fechar">×</button></div>
 <label>Descrição<input id="description" required maxlength="70" placeholder="Ex.: salário, mercado"></label>
 <label>Valor (R$)<input id="amount" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00"></label>
 <label>Categoria<select id="category"><option>Salário</option><option>Moradia</option><option>Alimentação</option><option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Educação</option><option>Contas</option><option>Outros</option></select></label>
 <label>Data<input id="date" required type="date"></label>
 <div class="modalactions"><button type="button" id="delete" class="deleteBtn">Excluir</button><button type="submit" class="saveBtn">Salvar</button></div>
+</form>
+</dialog>
+<dialog id="cardEditor">
+<form method="dialog" id="cardForm" novalidate>
+<div class="modalhead"><h2 id="cardFormTitle">Movimentação do cartão</h2><button type="button" id="closeCardEditor" class="close" aria-label="Fechar">×</button></div>
+<label>Descrição<input id="cardDescription" required maxlength="70" placeholder="Ex.: crédito mensal ou compra no mercado"></label>
+<label>Valor (R$)<input id="cardAmount" required type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+<label>Data<input id="cardDate" required type="date"></label>
+<div class="modalactions"><button type="button" id="deleteCardEntry" class="deleteBtn">Excluir</button><button type="submit" class="saveBtn">Salvar</button></div>
 </form>
 </dialog>
 <script src="app.js"></script>
