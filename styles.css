@@ -554,3 +554,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 /* Botão de resumo anual do cartão alimentação */
 .cardAnnualTools{max-width:620px;margin:16px auto;display:flex;justify-content:flex-end}
 .cardAnnualBtn{border:0;border-radius:13px;padding:15px;font-size:15px;font-weight:700;background:#49351d;color:#ffc16b}
+
+
+/* Atalho do resumo anual financeiro dentro dos lançamentos */
+.financeAnnualBtn{border:0;border-radius:13px;padding:15px;font-size:15px;font-weight:700;background:#49351d;color:#ffc16b}
