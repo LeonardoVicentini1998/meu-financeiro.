@@ -153,12 +153,12 @@ async function showBible(){
 }
 let swipeStartX=null;
 document.addEventListener("touchstart",e=>{if(e.changedTouches.length)swipeStartX=e.changedTouches[0].clientX},{passive:true});
-document.addEventListener("touchend",e=>{if(swipeStartX===null||!e.changedTouches.length)return;const delta=e.changedTouches[0].clientX-swipeStartX;swipeStartX=null;if(Math.abs(delta)<90)return;if(!$("mainScreen").hidden&&delta<0)showBible();else if(!$("bibleScreen").hidden)moveBibleChapter(delta<0?1:-1)},{passive:true});
+document.addEventListener("touchend",e=>{if(swipeStartX===null||!e.changedTouches.length)return;const delta=e.changedTouches[0].clientX-swipeStartX;swipeStartX=null;if(Math.abs(delta)<90)return;if(!$("bibleScreen").hidden)moveBibleChapter(delta<0?1:-1)},{passive:true});
 
 function showFinance(){ $("mainScreen").hidden=true;$("cardScreen").hidden=true;$("bibleScreen").hidden=true;$("annualScreen").hidden=true;$("financeScreen").hidden=false;render() }
 
 function showHome(){ $("financeScreen").hidden=true;$("cardScreen").hidden=true;$("bibleScreen").hidden=true;$("annualScreen").hidden=true;$("mainScreen").hidden=false }
-$("homeFinanceOpen").onclick=showFinance;$("financeBack").onclick=showHome;$("homeBibleOpen").onclick=showBible;$("bibleBack").onclick=showHome;
+$("homeFinanceOpen").onclick=showFinance;$("financeBack").onclick=showHome;$("topBibleOpen").onclick=showBible;$("bibleBack").onclick=showHome;
 $("bibleBook").onchange=()=>{bibleBook=$("bibleBook").value;const book=selectedBibleBook();updateBibleChapterOptions(book,1);loadBibleChapter()};
 $("bibleChapter").onchange=()=>{bibleChapter=Number($("bibleChapter").value);loadBibleChapter()};
 $("biblePrev").onclick=$("biblePrevBottom").onclick=()=>moveBibleChapter(-1);
