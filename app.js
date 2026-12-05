@@ -18,7 +18,7 @@ const day=Math.min(today.getDate(),daysInMonth(year,monthIndex));
 return iso(new Date(year,monthIndex,day));
 };
 const moveMonth=(month,amount)=>new Date(month.getFullYear(),month.getMonth()+amount,1);
-const isValidCalendarDate=value=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value||""))return false;
+const isValidCalendarDate=value=>{const parts=String(value||"").split("-");if(parts.length!==3||parts.some(part=>part.trim()===""||!Number.isInteger(Number(part))))return false;const [year,month,day]=parts.map(Number);return parts[0].length===4&&parts[1].length===2&&parts[2].length===2&&year>=1&&month>=1&&month<=12&&day>=1&&day<=daysInMonth(year,month-1);};
 const [year,month,day]=value.split("-").map(Number);
 return month>=1&&month<=12&&day>=1&&day<=daysInMonth(year,month-1);
 };
