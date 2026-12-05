@@ -532,3 +532,8 @@ input,select {
 .bibleCredits{font-size:12px;line-height:1.6;color:#a1a5b1;margin-top:20px}
 .bibleCredits a{color:#b9c8ff;text-decoration:underline}
 @media(max-width:420px){.bibleText{padding:17px 14px}.bibleVerse{font-size:17px;line-height:1.75}.bibleReaderNav button{min-width:88px;padding:9px 8px;font-size:12px}}
+
+/* Atalho da Bíblia no cabeçalho principal */
+.topBrand{display:flex;align-items:center;gap:14px;min-width:0}
+.topBrand .ghost{white-space:nowrap}
+@media(max-width:480px){.topBrand{width:100%;justify-content:space-between}}
