@@ -537,3 +537,11 @@ input,select {
 .topBrand{display:flex;align-items:center;gap:14px;min-width:0}
 .topBrand .ghost{white-space:nowrap}
 @media(max-width:480px){.topBrand{width:100%;justify-content:space-between}}
+
+/* Navegação principal: área financeira e Bíblia */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.appBottomNav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(16,17,20,.96);border-top:1px solid #30333d;backdrop-filter:blur(14px)}
+.navTab{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border:1px solid transparent;border-radius:14px;background:transparent;color:#a1a5b1;font-size:14px;font-weight:650}
+.navTab .navIcon{font-size:20px;line-height:1}
+.navTab.active{background:#252832;border-color:#414653;color:#fff}
+@media(min-width:700px){.appBottomNav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 48px));border:1px solid #30333d;border-bottom:0;border-radius:16px 16px 0 0}}
