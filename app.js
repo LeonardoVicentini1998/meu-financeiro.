@@ -78,7 +78,7 @@ function openCardEditor(type,item=null){cardEditing=item?item.id:null;$("cardFor
 
 function saveCard(){localStorage.setItem(CARD_KEY,JSON.stringify(cardEntries));renderCard()}$("closeEditor").addEventListener("click",()=>$("editor").close());function moveShownMonth(amount){shown=moveMonth(shown,amount);render()}function moveHomeShownMonth(amount){homeShown=moveMonth(homeShown,amount);renderHome()}$("prev").onclick=()=>moveShownMonth(-1);$("next").onclick=()=>moveShownMonth(1);$("homeMonthPrev").onclick=()=>moveHomeShownMonth(-1);$("homeMonthNext").onclick=()=>moveHomeShownMonth(1);
 const BIBLE_DATA_ROOT="https://raw.githubusercontent.com/GuilhermeGms3/scriptorium-os/main/generated/corpora/biblia-portuguesa-mundial/2026-08-19/";
-const BIBLE_EXCLUDED=new Set(["1-esdras","prayer-of-manasseh","psalm-151","3-maccabees","2-esdras","4-maccabees"]);
+const BIBLE_EXCLUDED=new Set(["esther","daniel","1-esdras","prayer-of-manasseh","psalm-151","3-maccabees","2-esdras","4-maccabees"]);
 let bibleManifest=null,bibleBook=null,bibleChapter=1,bibleRequest=0;
 async function loadBibleManifest(){
  if(bibleManifest)return bibleManifest;
