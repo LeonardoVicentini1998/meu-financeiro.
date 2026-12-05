@@ -97,13 +97,26 @@ function updateBibleChapterOptions(book,selected=1){
  $("bibleChapter").value=String(bibleChapter);
 }
 function renderSelectedBibleVerse(){
+ const book=selectedBibleBook();
+ if($("bibleVerse").value==="all"){
+  const html=bibleVerses.map(verse=>{
+   const number=Number(verse.verse??verse.ref?.verseStart);
+   const translations=verse.translations||{};
+   const edition=verse.editionId||bibleManifest.editionId;
+   const text=translations[edition]||Object.values(translations)[0]||"";
+   return '<p class="bibleVerse"><sup>'+escapeHtml(number)+'</sup> '+escapeHtml(text)+'</p>';
+  }).join("");
+  $("bibleText").innerHTML=html;
+  $("bibleStatus").textContent=book.name+" · Capítulo "+bibleChapter+" · Capítulo completo";
+  $("bibleChapterTitle").textContent=book.name+" · Capítulo "+bibleChapter;
+  return;
+ }
  const verse=bibleVerses.find(item=>Number(item.verse??item.ref?.verseStart)===bibleVerse);
  if(!verse){$("bibleText").innerHTML="";$("bibleStatus").textContent="Versículo não encontrado neste capítulo.";return;}
  const translations=verse.translations||{};
  const edition=verse.editionId||bibleManifest.editionId;
  const text=translations[edition]||Object.values(translations)[0]||"";
  $("bibleText").innerHTML='<p class="bibleVerse"><sup>'+escapeHtml(bibleVerse)+'</sup> '+escapeHtml(text)+'</p>';
- const book=selectedBibleBook();
  $("bibleStatus").textContent=book.name+" · Capítulo "+bibleChapter+" · Versículo "+bibleVerse;
  $("bibleChapterTitle").textContent=book.name+" · "+bibleChapter+":"+bibleVerse;
 }
@@ -127,7 +140,7 @@ async function loadBibleChapter(){
   bibleVerses=Array.isArray(data.verses)?data.verses:[];
   if(!bibleVerses.length)throw new Error("Este capítulo está sem texto disponível.");
   bibleVerse=Number(bibleVerses[0].verse??bibleVerses[0].ref?.verseStart??1);
-  $("bibleVerse").innerHTML=bibleVerses.map(verse=>{
+  $("bibleVerse").innerHTML='<option value="all">Capítulo inteiro</option>'+bibleVerses.map(verse=>{
    const number=Number(verse.verse??verse.ref?.verseStart);
    return '<option value="'+number+'">Versículo '+number+'</option>';
   }).join("");
@@ -176,7 +189,7 @@ function showHome(){ setBottomNav("finance");$("financeScreen").hidden=true;$("c
 $("homeFinanceOpen").onclick=showFinance;$("financeBack").onclick=showHome;$("bibleBack").onclick=showHome;$("bottomFinanceOpen").onclick=showHome;$("bottomBibleOpen").onclick=showBible;
 $("bibleBook").onchange=()=>{bibleBook=$("bibleBook").value;const book=selectedBibleBook();updateBibleChapterOptions(book,1);loadBibleChapter()};
 $("bibleChapter").onchange=()=>{bibleChapter=Number($("bibleChapter").value);loadBibleChapter()};
-$("bibleVerse").onchange=()=>{bibleVerse=Number($("bibleVerse").value);renderSelectedBibleVerse()};
+$("bibleVerse").onchange=()=>{if($("bibleVerse").value!=="all")bibleVerse=Number($("bibleVerse").value);renderSelectedBibleVerse()};
 $("biblePrev").onclick=$("biblePrevBottom").onclick=()=>moveBibleChapter(-1);
 $("bibleNext").onclick=$("bibleNextBottom").onclick=()=>moveBibleChapter(1);
 $("homeCardOpen").onclick=()=>{setBottomNav("finance");$("mainScreen").hidden=true;$("bibleScreen").hidden=true;$("cardScreen").hidden=false;renderCard()};
