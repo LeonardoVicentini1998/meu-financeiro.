@@ -4,6 +4,7 @@ const CARD_KEY="meu-financeiro-cartao-alimentacao-v1";
 let entries=JSON.parse(localStorage.getItem(KEY)||"[]");
 let cardEntries=JSON.parse(localStorage.getItem(CARD_KEY)||"[]");
 let shown=new Date();
+let homeShown=new Date();
 let cardShown=new Date();
 let editing=null;
 let cardEditing=null;
@@ -19,25 +20,27 @@ return iso(new Date(year,monthIndex,day));
 };
 const moveMonth=(month,amount)=>new Date(month.getFullYear(),month.getMonth()+amount,1);
 const isValidCalendarDate=value=>{const parts=String(value||"").split("-");if(parts.length!==3||parts.some(part=>part.trim()===""||!Number.isInteger(Number(part))))return false;const [year,month,day]=parts.map(Number);return parts[0].length===4&&parts[1].length===2&&parts[2].length===2&&year>=1&&month>=1&&month<=12&&day>=1&&day<=daysInMonth(year,month-1);};
-const [year,month,day]=value.split("-").map(Number);
-return month>=1&&month<=12&&day>=1&&day<=daysInMonth(year,month-1);
-};
 const entryDateForShownMonth=()=>dateForMonth(shown);
 const cardEntryDate=()=>dateForMonth(cardShown);
 const monthKey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
 function save(){localStorage.setItem(KEY,JSON.stringify(entries));
 render()}
 
-function render(){const key=monthKey(shown);
+function render(){const homeKey=monthKey(homeShown);
+const homeList=entries.filter(e=>e.date.startsWith(homeKey));
+const homeIncome=homeList.filter(e=>e.type==="income").reduce((a,e)=>a+e.amount,0);
+const homeExpense=homeList.filter(e=>e.type==="expense").reduce((a,e)=>a+e.amount,0);
+const homeBalance=homeIncome-homeExpense;
+$("homeMonth").textContent=pad(homeShown.getMonth()+1)+"/"+homeShown.getFullYear();
+$("homeBalance").textContent=money(homeBalance);
+$("homeBalance").style.color=homeBalance<0?"#ff7d85":"#f4f4f5";
+$("homeIncome").textContent=money(homeIncome);
+$("homeExpense").textContent=money(homeExpense);
+const key=monthKey(shown);
 const list=entries.filter(e=>e.date.startsWith(key));
 const inc=list.filter(e=>e.type==="income").reduce((a,e)=>a+e.amount,0);
 const out=list.filter(e=>e.type==="expense").reduce((a,e)=>a+e.amount,0);
 const monthlyBalance=inc-out;
-$("homeMonth").textContent=pad(shown.getMonth()+1)+"/"+shown.getFullYear();
-$("homeBalance").textContent=money(monthlyBalance);
-$("homeBalance").style.color=monthlyBalance<0?"#ff7d85":"#f4f4f5";
-$("homeIncome").textContent=money(inc);
-$("homeExpense").textContent=money(out);
 $("month").textContent=shown.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
 $("balance").textContent=money(monthlyBalance);
 $("balance").style.color=monthlyBalance<0?"#ff7d85":"#f4f4f5";
@@ -75,7 +78,7 @@ function renderCard(){const key=monthKey(cardShown);$("cardMonth").textContent=c
 
 function openCardEditor(type,item=null){cardEditing=item?item.id:null;$("cardFormTitle").textContent=item?"Editar movimentação":type==="credit"?"Adicionar saldo ao cartão":"Registrar compra";$("cardDescription").value=item?.description||"";$("cardAmount").value=item?.amount??"";$("cardDate").value=item?item.date:cardEntryDate();$("deleteCardEntry").hidden=!item;$("cardForm").dataset.type=item?.type||type;$("cardEditor").showModal()}
 
-function saveCard(){localStorage.setItem(CARD_KEY,JSON.stringify(cardEntries));renderCard()}$("closeEditor").addEventListener("click",()=>$("editor").close());function moveShownMonth(amount){shown=moveMonth(shown,amount);render()}$("prev").onclick=()=>moveShownMonth(-1);$("next").onclick=()=>moveShownMonth(1);$("homeMonthPrev").onclick=()=>moveShownMonth(-1);$("homeMonthNext").onclick=()=>moveShownMonth(1);function showFinance(){ $("mainScreen").hidden=true;$("cardScreen").hidden=true;$("annualScreen").hidden=true;$("financeScreen").hidden=false;render() }
+function saveCard(){localStorage.setItem(CARD_KEY,JSON.stringify(cardEntries));renderCard()}$("closeEditor").addEventListener("click",()=>$("editor").close());function moveShownMonth(amount){shown=moveMonth(shown,amount);render()}function moveHomeShownMonth(amount){homeShown=moveMonth(homeShown,amount);render()}$("prev").onclick=()=>moveShownMonth(-1);$("next").onclick=()=>moveShownMonth(1);$("homeMonthPrev").onclick=()=>moveHomeShownMonth(-1);$("homeMonthNext").onclick=()=>moveHomeShownMonth(1);function showFinance(){ $("mainScreen").hidden=true;$("cardScreen").hidden=true;$("annualScreen").hidden=true;$("financeScreen").hidden=false;render() }
 
 function showHome(){ $("financeScreen").hidden=true;$("cardScreen").hidden=true;$("annualScreen").hidden=true;$("mainScreen").hidden=false }
 $("homeFinanceOpen").onclick=showFinance;$("financeBack").onclick=showHome;
