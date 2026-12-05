@@ -68,11 +68,7 @@ const items=yearEntries.filter(e=>e.date.slice(5,7)===m);
 const balance=items.reduce((sum,e)=>sum+(e.type==="income"?e.amount:-e.amount),0);
 return '<article class="annualMonth"><span>'+new Date(year,i,1).toLocaleDateString("pt-BR",{month:"long"})+'</span><strong class="'+(balance<0?"negative":"positive")+'">'+money(balance)+'</strong></article>'}).join("")}
 
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;
-","<":"&lt;
-",">":"&gt;
-",'"':"&quot;","'":"&#39;
-"}[c]))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 function openEditor(type,item=null){editing=item?item.id:null;$("formTitle").textContent=item?"Editar lançamento":type==="income"?"Nova entrada":"Nova despesa";$("description").value=item?.description||"";$("amount").value=item?.amount??"";$("category").value=item?.category||(type==="income"?"Salário":"Outros");$("date").value=item?item.date:entryDateForShownMonth();$("delete").hidden=!item;$("entryForm").dataset.type=item?.type||type;$("editor").showModal()}
 
