@@ -77,15 +77,92 @@ function renderCard(){const key=monthKey(cardShown);$("cardMonth").textContent=c
 function openCardEditor(type,item=null){cardEditing=item?item.id:null;$("cardFormTitle").textContent=item?"Editar movimentação":type==="credit"?"Adicionar saldo ao cartão":"Registrar compra";$("cardDescription").value=item?.description||"";$("cardAmount").value=item?.amount??"";$("cardDate").value=item?item.date:cardEntryDate();$("deleteCardEntry").hidden=!item;$("cardForm").dataset.type=item?.type||type;$("cardEditor").showModal()}
 
 function saveCard(){localStorage.setItem(CARD_KEY,JSON.stringify(cardEntries));renderCard()}$("closeEditor").addEventListener("click",()=>$("editor").close());function moveShownMonth(amount){shown=moveMonth(shown,amount);render()}function moveHomeShownMonth(amount){homeShown=moveMonth(homeShown,amount);renderHome()}$("prev").onclick=()=>moveShownMonth(-1);$("next").onclick=()=>moveShownMonth(1);$("homeMonthPrev").onclick=()=>moveHomeShownMonth(-1);$("homeMonthNext").onclick=()=>moveHomeShownMonth(1);
-function showBible(){ $("mainScreen").hidden=true;$("financeScreen").hidden=true;$("cardScreen").hidden=true;$("annualScreen").hidden=true;$("bibleScreen").hidden=false; }
+const BIBLE_DATA_ROOT="https://raw.githubusercontent.com/GuilhermeGms3/scriptorium-os/main/generated/corpora/biblia-portuguesa-mundial/2026-08-19/";
+const BIBLE_EXCLUDED=new Set(["esther","daniel","1-esdras","prayer-of-manasseh","psalm-151","3-maccabees","2-esdras","4-maccabees"]);
+let bibleManifest=null,bibleBook=null,bibleChapter=1,bibleRequest=0;
+async function loadBibleManifest(){
+ if(bibleManifest)return bibleManifest;
+ const response=await fetch(BIBLE_DATA_ROOT+"manifest.json");
+ if(!response.ok)throw new Error("Não foi possível acessar a lista de livros.");
+ const data=await response.json();
+ const books=data.books.filter(book=>!BIBLE_EXCLUDED.has(book.id));
+ if(books.length!==73)throw new Error("A fonte não retornou os 73 livros esperados.");
+ bibleManifest={...data,books};
+ return bibleManifest;
+}
+function selectedBibleBook(){return bibleManifest?.books.find(book=>book.id===bibleBook)||bibleManifest?.books[0]}
+function updateBibleChapterOptions(book,selected=1){
+ $("bibleChapter").innerHTML=Array.from({length:book.chapters},(_,i)=>'<option value="'+(i+1)+'">Capítulo '+(i+1)+'</option>').join("");
+ bibleChapter=Math.min(Math.max(1,selected),book.chapters);
+ $("bibleChapter").value=String(bibleChapter);
+}
+async function loadBibleChapter(){
+ const book=selectedBibleBook();
+ if(!book)return;
+ const request=++bibleRequest;
+ const path=book.chapterFiles[String(bibleChapter)];
+ $("bibleChapterTitle").textContent=book.name+" · Capítulo "+bibleChapter;
+ $("bibleStatus").textContent="Carregando capítulo...";
+ $("bibleText").innerHTML="";
+ $("biblePrev").disabled=$("biblePrevBottom").disabled=bibleManifest.books[0].id===book.id&&bibleChapter===1;
+ $("bibleNext").disabled=$("bibleNextBottom").disabled=bibleManifest.books[bibleManifest.books.length-1].id===book.id&&bibleChapter===book.chapters;
+ try{
+  if(!path)throw new Error("Este capítulo não está disponível na fonte.");
+  const response=await fetch(BIBLE_DATA_ROOT+path);
+  if(!response.ok)throw new Error("Não foi possível carregar este capítulo. Verifique sua conexão e tente novamente.");
+  const data=await response.json();
+  if(request!==bibleRequest)return;
+  const verses=Array.isArray(data.verses)?data.verses:[];
+  const edition=data.editionId||bibleManifest.editionId;
+  if(!verses.length)throw new Error("Este capítulo está sem texto disponível.");
+  $("bibleText").innerHTML=verses.map(verse=>{
+   const translations=verse.translations||{};
+   const text=translations[edition]||Object.values(translations)[0]||"";
+   const number=verse.verse??verse.ref?.verseStart??"";
+   return '<p class="bibleVerse"><sup>'+escapeHtml(number)+'</sup> '+escapeHtml(text)+'</p>';
+  }).join("");
+  $("bibleStatus").textContent=book.name+" · Capítulo "+bibleChapter+" · "+verses.length+" versículos";
+  $("bibleText").scrollIntoView({block:"start",behavior:"smooth"});
+  $("biblePrev").disabled=$("biblePrevBottom").disabled=bibleManifest.books[0].id===book.id&&bibleChapter===1;
+  $("bibleNext").disabled=$("bibleNextBottom").disabled=bibleManifest.books[bibleManifest.books.length-1].id===book.id&&bibleChapter===book.chapters;
+ }catch(error){
+  if(request!==bibleRequest)return;
+  $("bibleStatus").textContent=error.message||"Erro ao carregar o capítulo. Tente novamente.";
+  $("bibleText").innerHTML='<button id="bibleRetry" class="ghost" type="button">Tentar novamente</button>';
+  $("bibleText").querySelector("#bibleRetry").onclick=loadBibleChapter;
+ }
+}
+function moveBibleChapter(direction){
+ const book=selectedBibleBook();if(!book)return;
+ let next=bibleChapter+direction,index=bibleManifest.books.findIndex(item=>item.id===book.id);
+ if(next<1&&index>0){const previous=bibleManifest.books[index-1];bibleBook=previous.id;$("bibleBook").value=bibleBook;updateBibleChapterOptions(previous,previous.chapters);}
+ else if(next>book.chapters&&index<bibleManifest.books.length-1){const following=bibleManifest.books[index+1];bibleBook=following.id;$("bibleBook").value=bibleBook;updateBibleChapterOptions(following,1);}
+ else if(next<1||next>book.chapters)return;
+ else updateBibleChapterOptions(book,next);
+ loadBibleChapter();
+}
+async function showBible(){
+ $("mainScreen").hidden=true;$("financeScreen").hidden=true;$("cardScreen").hidden=true;$("annualScreen").hidden=true;$("bibleScreen").hidden=false;
+ if(bibleManifest){if(!bibleBook){bibleBook=bibleManifest.books[0].id;$("bibleBook").value=bibleBook;updateBibleChapterOptions(selectedBibleBook());}loadBibleChapter();return;}
+ $("bibleStatus").textContent="Carregando os 73 livros...";
+ try{
+  const data=await loadBibleManifest();
+  $("bibleBook").innerHTML=data.books.map(book=>'<option value="'+escapeHtml(book.id)+'">'+escapeHtml(book.name)+'</option>').join("");
+  bibleBook=data.books[0].id;$("bibleBook").value=bibleBook;updateBibleChapterOptions(data.books[0]);await loadBibleChapter();
+ }catch(error){$("bibleStatus").textContent=error.message||"Não foi possível carregar a Bíblia. Verifique sua conexão e tente novamente.";$("bibleText").innerHTML='<button id="bibleRetry" class="ghost" type="button">Tentar novamente</button>';$("bibleText").querySelector("#bibleRetry").onclick=()=>{bibleManifest=null;showBible()};}
+}
 let swipeStartX=null;
 document.addEventListener("touchstart",e=>{if(e.changedTouches.length)swipeStartX=e.changedTouches[0].clientX},{passive:true});
-document.addEventListener("touchend",e=>{if(swipeStartX===null||!e.changedTouches.length)return;const delta=e.changedTouches[0].clientX-swipeStartX;swipeStartX=null;if(Math.abs(delta)<90)return;if(!$("mainScreen").hidden&&delta<0)showBible();else if(!$("bibleScreen").hidden&&delta>0)showHome()},{passive:true});
+document.addEventListener("touchend",e=>{if(swipeStartX===null||!e.changedTouches.length)return;const delta=e.changedTouches[0].clientX-swipeStartX;swipeStartX=null;if(Math.abs(delta)<90)return;if(!$("mainScreen").hidden&&delta<0)showBible();else if(!$("bibleScreen").hidden)moveBibleChapter(delta<0?1:-1)},{passive:true});
 
 function showFinance(){ $("mainScreen").hidden=true;$("cardScreen").hidden=true;$("bibleScreen").hidden=true;$("annualScreen").hidden=true;$("financeScreen").hidden=false;render() }
 
 function showHome(){ $("financeScreen").hidden=true;$("cardScreen").hidden=true;$("bibleScreen").hidden=true;$("annualScreen").hidden=true;$("mainScreen").hidden=false }
 $("homeFinanceOpen").onclick=showFinance;$("financeBack").onclick=showHome;$("homeBibleOpen").onclick=showBible;$("bibleBack").onclick=showHome;
+$("bibleBook").onchange=()=>{bibleBook=$("bibleBook").value;const book=selectedBibleBook();updateBibleChapterOptions(book,1);loadBibleChapter()};
+$("bibleChapter").onchange=()=>{bibleChapter=Number($("bibleChapter").value);loadBibleChapter()};
+$("biblePrev").onclick=$("biblePrevBottom").onclick=()=>moveBibleChapter(-1);
+$("bibleNext").onclick=$("bibleNextBottom").onclick=()=>moveBibleChapter(1);
 $("homeCardOpen").onclick=()=>{$("mainScreen").hidden=true;$("bibleScreen").hidden=true;$("cardScreen").hidden=false;renderCard()};
 $("annualOpen").onclick=()=>{$("mainScreen").hidden=true;$("financeScreen").hidden=true;$("cardScreen").hidden=true;$("bibleScreen").hidden=true;$("annualScreen").hidden=false;renderAnnual()};$("annualBack").onclick=showHome;$("annualYear").onchange=renderAnnual;$("addIncome").onclick=()=>openEditor("income");$("addExpense").onclick=()=>openEditor("expense");$("entries").onclick=e=>{const b=e.target.closest("[data-edit]");if(b){const item=entries.find(x=>x.id===Number(b.dataset.edit));if(item)openEditor(item.type,item)}};$("entryForm").onsubmit=e=>{e.preventDefault();const item={id:editing??Date.now(),type:$("entryForm").dataset.type,description:$("description").value.trim(),amount:Math.round(Number($("amount").value)*100)/100,category:$("category").value,date:$("date").value};if(!item.description||!isValidCalendarDate(item.date)||!Number.isFinite(item.amount)||item.amount<=0)return;if(editing===null)entries.push(item);else entries=entries.map(x=>x.id===editing?item:x);$("editor").close();save()};$("delete").onclick=()=>{if(editing!==null&&confirm("Excluir este lançamento?")){entries=entries.filter(x=>x.id!==editing);$("editor").close();save()}};$("clearMonth").onclick=()=>{const key=monthKey(shown);const count=entries.filter(e=>e.date.startsWith(key)).length;if(!count){alert("Não há lançamentos para limpar neste mês.");return;}if(confirm("Apagar todos os "+count+" lançamentos de "+pad(shown.getMonth()+1)+"/"+shown.getFullYear()+"? Essa ação não pode ser desfeita.")){entries=entries.filter(e=>!e.date.startsWith(key));save();}};$("backup").onclick=()=>{const blob=new Blob([JSON.stringify({app:"Meu Financeiro",version:2,exportedAt:new Date().toISOString(),entries,cardEntries},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-meu-financeiro.json";a.click();URL.revokeObjectURL(a.href)};
 

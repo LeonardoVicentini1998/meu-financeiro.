@@ -514,3 +514,21 @@ input,select {
 
 
 .bibleScreen{max-width:620px;margin:20px auto 40px}.bibleNotice{margin:0 auto 14px;color:#a1a5b1;font-size:13px;line-height:1.6}.bibleFallback{font-size:14px;line-height:1.6;color:#a1a5b1;margin:22px 0 18px}.bibleTile{border-color:#4b4938;background:linear-gradient(135deg,#28251b,#1b1d24)}.bibleOpenLink{display:flex;align-items:center;justify-content:center;min-height:58px;width:100%;background:#e9e9ed;color:#15161a;text-decoration:none;font-size:16px;font-weight:750;border-radius:14px;padding:16px 18px;margin:12px 0 20px}.bibleCredits{font-size:12px;line-height:1.5;color:#a1a5b1}.bibleCredits a{color:#b9c8ff;text-decoration:underline}
+
+/* Leitor interno da Bíblia */
+.bibleScreen{max-width:720px;margin:20px auto 40px}
+.bibleSelectors{display:grid;grid-template-columns:minmax(0,2fr) minmax(120px,1fr);gap:12px;margin:18px 0}
+.bibleSelectors label{margin:0;color:#b7bbc5;font-size:13px}
+.bibleSelectors select{margin-top:7px;background:#1b1d24;color:#f4f4f5;border:1px solid #3a3d48;border-radius:11px;padding:13px;width:100%;font-size:15px}
+.bibleReaderNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+.bibleReaderNav strong{font-size:14px;text-align:center;text-transform:capitalize}
+.bibleReaderNav button{min-width:104px;padding:10px 12px}
+.bibleReaderNav button:disabled{opacity:.35}
+.bibleStatus{color:#a1a5b1;font-size:12px;text-align:center;margin:14px 0}
+.bibleText{background:#1b1d24;border:1px solid #292c35;border-radius:18px;padding:20px 18px;min-height:180px}
+.bibleVerse{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.8;color:#f0eee8;margin:0 0 13px}
+.bibleVerse sup{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:11px;font-weight:750;color:#d5b879;margin-right:5px}
+.bibleBottomNav{margin-top:18px}
+.bibleCredits{font-size:12px;line-height:1.6;color:#a1a5b1;margin-top:20px}
+.bibleCredits a{color:#b9c8ff;text-decoration:underline}
+@media(max-width:420px){.bibleText{padding:17px 14px}.bibleVerse{font-size:17px;line-height:1.75}.bibleReaderNav button{min-width:88px;padding:9px 8px;font-size:12px}}
