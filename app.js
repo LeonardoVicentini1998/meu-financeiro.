@@ -142,7 +142,7 @@ function moveBibleChapter(direction){
  loadBibleChapter();
 }
 async function setBottomNav(section){const finance=section==="finance";$("bottomFinanceOpen").classList.toggle("active",finance);$("bottomBibleOpen").classList.toggle("active",!finance);$("bottomFinanceOpen").toggleAttribute("aria-current",finance);$("bottomBibleOpen").toggleAttribute("aria-current",!finance);if(finance){$("bottomFinanceOpen").setAttribute("aria-current","page");$("bottomBibleOpen").removeAttribute("aria-current")}else{$("bottomBibleOpen").setAttribute("aria-current","page");$("bottomFinanceOpen").removeAttribute("aria-current")}}
-function showBible(){
+async function showBible(){
  setBottomNav("bible");
  $("mainScreen").hidden=true;$("financeScreen").hidden=true;$("cardScreen").hidden=true;$("annualScreen").hidden=true;$("bibleScreen").hidden=false;
  if(bibleManifest){if(!bibleBook){bibleBook=bibleManifest.books[0].id;$("bibleBook").value=bibleBook;updateBibleChapterOptions(selectedBibleBook());}loadBibleChapter();return;}
