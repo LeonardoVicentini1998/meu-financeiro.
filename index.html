@@ -22,6 +22,7 @@
  <section class="homeActions">
   <button id="homeFinanceOpen" class="homeTile"><strong>Lançamentos financeiros</strong><span>Entradas, despesas e histórico</span></button>
   <button id="homeCardOpen" class="homeTile"><strong>Cartão alimentação</strong><span>Saldo recebido e compras</span></button>
+  <button id="homeWeekendOpen" class="homeTile"><strong>Fim de Semana</strong><span>Limite e gastos de sexta, sábado e domingo</span></button>
  </section>
 </section>
 <section id="financeScreen" class="financeScreen" hidden>
@@ -44,6 +45,17 @@
  <section class="actions"><button id="cardAddCredit" class="incomeBtn">＋ Adicionar saldo</button><button id="cardAddPurchase" class="expenseBtn">＋ Registrar compra</button></section>
  <section class="listhead"><h2>Movimentações do cartão</h2><span id="cardCount">0 itens</span></section>
  <section id="cardEntries" class="entries"></section>
+</section>
+<section id="weekendScreen" class="weekendScreen" hidden>
+ <div class="annualHead"><div><span class="eyebrow">CONTROLE SEPARADO</span><h2>Fim de Semana</h2></div><button id="weekendBack" class="ghost" type="button">Voltar</button></div>
+ <section class="monthbar"><button id="weekendPrev" type="button" aria-label="Fim de semana anterior">‹</button><h2 id="weekendPeriod"></h2><button id="weekendNext" type="button" aria-label="Próximo fim de semana">›</button></section>
+ <section class="weekendLimitCard">
+  <label for="weekendLimit">Meu limite para este fim de semana (R$)<input id="weekendLimit" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 300,00"></label>
+  <button id="saveWeekendLimit" class="saveBtn" type="button">Salvar limite</button>
+ </section>
+ <section class="weekendTotals"><article><span>Gasto no fim de semana</span><strong id="weekendSpent">R$ 0,00</strong></article><article><span>Quanto ainda resta</span><strong id="weekendRemaining">R$ 0,00</strong></article></section>
+ <p id="weekendStatus" class="weekendStatus" role="status"></p>
+ <div class="listhead"><h2>Despesas identificadas</h2></div><section id="weekendEntries" class="entries"></section>
 </section>
 <section id="bibleScreen" class="bibleScreen" hidden>
  <div class="annualHead"><div><span class="eyebrow">LEITURA DIÁRIA</span><h2>Bíblia Católica</h2></div><button id="bibleBack" class="ghost">Voltar</button></div>
