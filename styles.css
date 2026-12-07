@@ -562,3 +562,36 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 
 /* Controle independente de gastos por fim de semana */
 .weekendScreen{max-width:620px;margin:20px auto 40px}.weekendLimitCard,.weekendTotals{max-width:620px;margin:14px auto;background:#1b1d24;border:1px solid #292c35;border-radius:18px;padding:18px}.weekendLimitCard label{margin:0 0 14px}.weekendLimitCard .saveBtn{width:100%}.weekendTotals{display:grid;grid-template-columns:1fr 1fr;gap:14px}.weekendTotals article{display:flex;flex-direction:column;gap:8px}.weekendTotals span{font-size:12px;color:#a1a5b1}.weekendTotals strong{font-size:19px}.weekendTotals article:first-child strong{color:#ff9ca2}.weekendStatus{max-width:620px;margin:12px auto 20px;color:#a1a5b1;font-size:13px;line-height:1.5}
+
+
+/* Identidade visual LeonardoVicentini Sistema Contábil — preto e verde */
+:root{color-scheme:dark;background:#050706;color:#f2f7f3;--brand-green:#39d65b;--brand-green-dark:#123b20;--panel:#101612;--line:#25342a}
+body{background:#050706;color:#f2f7f3}
+.top{max-width:720px;padding-top:18px}
+.topBrand{display:flex;align-items:center;gap:14px;min-width:0}
+.brandLogo{display:block;width:min(100%,330px);height:auto;max-height:76px;object-fit:contain;object-position:left center}
+.appIdentity{border-left:1px solid #344438;padding-left:14px}
+.appIdentity .eyebrow{color:#55d875}
+.appIdentity h1{font-size:18px;margin-top:5px;white-space:nowrap}
+.summary,.annualCard,.cardBalance,.annualMonth,.entry,.empty,.homeTile,.weekendLimitCard,.weekendTotals,.bibleText{background:#101612;border-color:#25342a}
+.ghost,.monthbar button,.homeMonthPicker button{background:#111a14;border-color:#2b4432;color:#e8f5eb}
+.homeTile{color:#f2f7f3}
+.homeTile:active,.ghost:active,.monthbar button:active{border-color:#39d65b}
+.incomeBtn,.saveBtn{background:#176b32;color:#f1fff3}
+.expenseBtn{background:#24352a;color:#a8f0b8}
+.financeAnnualBtn,.cardAnnualBtn{background:#173b22;color:#83e99a}
+.saveBtn{color:#fff}
+input,select,.bibleSelectors select{background:#080d09;border-color:#2b4432;color:#f2f7f3}
+dialog{background:#101612;border-color:#2b4432}
+.close{color:#8fe5a2}
+.appBottomNav{background:rgba(5,7,6,.97);border-color:#25342a}
+.navTab.active{background:#12351d;border-color:#287a3c;color:#9af2aa}
+.navTab{color:#91a197}
+.eyebrow{color:#75b984}
+.balance strong,.annualCard strong,.cardBalance>strong{color:#f2f7f3}
+.positive,.entry .in,.twos article:first-child strong,.cardTotals article:first-child strong{color:#55dc79}
+.weekendTotals article:first-child strong{color:#55dc79}
+.bibleVerse sup{color:#55dc79}
+.bibleCredits a{color:#70df8b}
+@media(max-width:480px){.top{align-items:center;flex-direction:row}.topBrand{width:auto;justify-content:flex-start;gap:9px}.brandLogo{width:190px;max-height:54px}.appIdentity{padding-left:9px}.appIdentity h1{font-size:15px}.appIdentity .eyebrow{font-size:8px;letter-spacing:1px}.topActions{justify-content:flex-end}}
+@media(max-width:380px){.brandLogo{width:155px}.appIdentity h1{font-size:13px}}
