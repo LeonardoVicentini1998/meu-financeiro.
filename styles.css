@@ -595,3 +595,49 @@ dialog{background:#101612;border-color:#2b4432}
 .bibleCredits a{color:#70df8b}
 @media(max-width:480px){.top{align-items:center;flex-direction:row}.topBrand{width:auto;justify-content:flex-start;gap:9px}.brandLogo{width:190px;max-height:54px}.appIdentity{padding-left:9px}.appIdentity h1{font-size:15px}.appIdentity .eyebrow{font-size:8px;letter-spacing:1px}.topActions{justify-content:flex-end}}
 @media(max-width:380px){.brandLogo{width:155px}.appIdentity h1{font-size:13px}}
+
+
+/* Refinamento visual premium — sem alterar funcionalidades */
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(34,112,54,.17),transparent 42%),#050706}
+.top{padding-bottom:18px}
+.brandLogo{filter:drop-shadow(0 5px 16px rgba(41,210,83,.10))}
+.appIdentity h1{font-weight:650;letter-spacing:-.045em}
+main{padding-bottom:18px}
+.summary,.annualCard,.cardBalance,.weekendLimitCard,.weekendTotals,.bibleText{box-shadow:0 12px 34px rgba(0,0,0,.20)}
+.summary{border-radius:22px;padding:22px;background:linear-gradient(145deg,#121a14,#0d120f)}
+.balance strong{font-size:clamp(30px,7vw,38px);font-weight:720;letter-spacing:-1.5px}
+.twos{border-top-color:#26382b}
+.twos article{gap:9px}
+.twos article strong{font-weight:680;letter-spacing:-.35px}
+.homeActions{gap:11px;margin-top:18px}
+.homeTile{position:relative;min-height:88px;padding:19px 20px 19px 22px;border-radius:17px;transition:transform .16s ease,border-color .16s ease,background .16s ease;background:linear-gradient(115deg,#121a14,#0d120f)}
+.homeTile:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:3px;border-radius:4px;background:#39d65b;opacity:.8}
+.homeTile strong{font-size:15px;font-weight:680;letter-spacing:-.15px}
+.homeTile span{font-size:12px;color:#93a69a;line-height:1.45}
+.homeTile:active{transform:scale(.99);background:#142219}
+button{font-family:inherit;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #48df6b;outline-offset:2px}
+.ghost,.monthbar button{border-radius:11px;border-color:#2a3c2e;font-weight:600}
+.incomeBtn,.expenseBtn,.saveBtn,.financeAnnualBtn,.cardAnnualBtn{border-radius:12px;font-weight:680;letter-spacing:.01em}
+.incomeBtn{background:linear-gradient(135deg,#1a7137,#14552a);color:#e4ffea}
+.expenseBtn{background:#1b2b20;color:#b8e9c2;border:1px solid #294532}
+.saveBtn{background:linear-gradient(135deg,#1e873e,#17612f);color:#fff}
+.financeAnnualBtn,.cardAnnualBtn{background:#142d1b;color:#8ce9a0;border:1px solid #285336}
+.entry{border-radius:14px;background:linear-gradient(110deg,#111813,#0d120f);border-color:#233329}
+.entry .desc{letter-spacing:-.1px}
+.listhead h2,.annualHead h2{font-weight:680;letter-spacing:-.35px}
+.monthbar h2{font-weight:650;letter-spacing:-.3px}
+.annualMonth{border-radius:13px;background:#101712;border-color:#25372a}
+.annualCard,.cardBalance{background:linear-gradient(145deg,#121a14,#0d120f)}
+.weekendLimitCard,.weekendTotals{background:linear-gradient(145deg,#121a14,#0d120f)}
+input,select,.bibleSelectors select{border-radius:10px;border-color:#2a3d30}
+dialog{box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.appBottomNav{background:rgba(5,8,6,.94);border-color:#233329}
+.navTab{font-weight:650;letter-spacing:.01em}
+.navTab.active{background:linear-gradient(135deg,#173b22,#102719);border-color:#2b7040;color:#a5f2b4}
+.navTab .navIcon{font-size:18px}
+.bibleText{background:#101712;border-color:#25372a}
+.bibleReaderNav strong{font-weight:650}
+@media(hover:hover){.homeTile:hover{border-color:#397b49;transform:translateY(-1px)}.ghost:hover,.monthbar button:hover{border-color:#438953;background:#17251a}.entry:hover{border-color:#35543b}}
+@media(max-width:480px){.summary{padding:19px}.homeTile{min-height:82px;padding:17px 18px 17px 20px}.actions{gap:9px}.actions button{padding:14px 10px;font-size:14px}.listhead{margin-bottom:10px}}
