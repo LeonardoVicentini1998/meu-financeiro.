@@ -1,5 +1,5 @@
-const CACHE = "meu-financeiro-v34";
-const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
+const CACHE = "meu-financeiro-v35";
+const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./logo.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
