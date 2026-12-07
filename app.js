@@ -184,7 +184,7 @@ async function setBottomNav(section){const finance=section==="finance";$("bottom
 async function showBible(){
  $("topHeader").hidden=true;
  setBottomNav("bible");
- $("mainScreen").hidden=true;$("financeScreen").hidden=true;$("cardScreen").hidden=true;$("annualScreen").hidden=true;$("bibleScreen").hidden=false;
+ $("mainScreen").hidden=true;$("financeScreen").hidden=true;$("cardScreen").hidden=true;$("weekendScreen").hidden=true;$("annualScreen").hidden=true;$("bibleScreen").hidden=false;
  if(bibleManifest){if(!bibleBook){bibleBook=bibleManifest.books[0].id;$("bibleBook").value=bibleBook;updateBibleChapterOptions(selectedBibleBook());}loadBibleChapter();return;}
  $("bibleStatus").textContent="Carregando os 73 livros...";
  try{
