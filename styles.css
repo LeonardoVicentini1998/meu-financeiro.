@@ -558,3 +558,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 
 /* Atalho do resumo anual financeiro dentro dos lançamentos */
 .financeAnnualBtn{border:0;border-radius:13px;padding:15px;font-size:15px;font-weight:700;background:#49351d;color:#ffc16b}
+
+
+/* Controle independente de gastos por fim de semana */
+.weekendScreen{max-width:620px;margin:20px auto 40px}.weekendLimitCard,.weekendTotals{max-width:620px;margin:14px auto;background:#1b1d24;border:1px solid #292c35;border-radius:18px;padding:18px}.weekendLimitCard label{margin:0 0 14px}.weekendLimitCard .saveBtn{width:100%}.weekendTotals{display:grid;grid-template-columns:1fr 1fr;gap:14px}.weekendTotals article{display:flex;flex-direction:column;gap:8px}.weekendTotals span{font-size:12px;color:#a1a5b1}.weekendTotals strong{font-size:19px}.weekendTotals article:first-child strong{color:#ff9ca2}.weekendStatus{max-width:620px;margin:12px auto 20px;color:#a1a5b1;font-size:13px;line-height:1.5}
