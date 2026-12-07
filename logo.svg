@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-labelledby="title desc">
+<title id="title">LeonardoVicentini Sistema Contábil</title><desc id="desc">Símbolo LV em grafite e verde com o nome LeonardoVicentini Sistema Contábil.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7cff8b"/><stop offset="1" stop-color="#13a84b"/></linearGradient></defs>
+<g transform="translate(8 12)">
+<path d="M12 16h36v92h64v31H12z" fill="#aeb7b2"/>
+<path d="M70 16h38l50 92 50-92h39l-72 126h-34z" fill="url(#g)"/>
+<path d="M25 137c76-49 166-77 278-86-79 23-153 53-222 91z" fill="#39d65b"/>
+<path d="M192 124h26v-22h-26zM226 124h26V82h-26zM260 124h26V60h-26z" fill="#89938d"/>
+</g>
+<text x="320" y="86" fill="#f0f4f1" font-family="Arial,Helvetica,sans-serif" font-size="47" font-weight="700" letter-spacing="-1.8">Leonardo<tspan fill="#39d65b">Vicentini</tspan></text>
+<path d="M322 105h414" stroke="#39443c" stroke-width="1.5"/>
+<text x="322" y="139" fill="#aeb7b2" font-family="Arial,Helvetica,sans-serif" font-size="20" letter-spacing="8">SISTEMA CONTÁBIL</text>
+</svg>
